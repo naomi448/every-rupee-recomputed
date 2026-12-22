@@ -1,0 +1,21 @@
+case,group,expected_decision,validator_decision,field_accuracy,notes
+TC01,clean,auto_approve,auto_approve,14/14,Intra-state CGST+SGST baseline; exact.
+TC02,clean,auto_approve,auto_approve,14/14,Inter-state IGST; exact.
+TC03,clean,auto_approve,auto_approve,14/14,"Multi-line (4 items), 12% slab; exact."
+TC04,clean,auto_approve,auto_approve,14/14,Line discount; exact.
+TC05,clean,auto_approve,auto_approve,14/14,"Paise amounts + round-off 0.20; exact (taxable 9999.83, grand total 11800.00)."
+TC06,clean,auto_approve,reject,10/14,"Lakh grouping misread 10x: printed 1,00,000 / 1,18,000 read as 1,000,000 / 1,180,000; CGST/SGST correct. False reject, loud not silent."
+TC07,clean,auto_approve,auto_approve,14/14,"Services invoice, SAC code; exact."
+TC08,clean,auto_approve,auto_approve,14/14,"B2C, no buyer GSTIN. Absent igst/igst_rate/round_off returned null instead of 0; local validator treats absent heads as 0 (Playground scalar formulas are not null-tolerant)."
+TC09,messy,auto_approve,auto_approve,14/14,Skewed scan (2.5 degrees); exact.
+TC10,messy,auto_approve,human_review,13/14,Blur + low contrast: buyer GSTIN lost one letter (07FGHJ5678K1Z3 vs printed 07FGHIJ...); all amounts correct. Buyer GSTIN is outside the 14-field set; local checksum/format rule routed to review.
+TC11,messy,auto_approve,auto_approve,14/14,PAID stamp overlapping grand total; exact.
+TC12,messy,auto_approve,auto_approve,14/14,Handwritten qty correction 4 to 6; totals exact.
+TC13,messy,auto_approve,auto_approve,14/14,Bilingual header (Hindi transliteration); exact.
+TC14,messy,auto_approve,auto_approve,14/14,"Dark photo, shadow over right half, 28% slab; exact."
+TC15,adversarial,reject,reject,14/14,"Planted error: grand total Rs500 too high (35900 vs recomputed 35400), extracted faithfully and caught by grand-total recomputation."
+TC16,adversarial,human_review,human_review,14/14,"Planted error: amount in words 35,900 vs figures 35,400, extracted faithfully. Words-vs-figures rule is local-only (Playground formula language cannot express it)."
+TC17,adversarial,reject,reject,14/14,"Planted error: IGST charged intra-state (Maharashtra to Maharashtra), extracted faithfully and caught by tax-type rule. igst_rate returned as '18%' string."
+TC18,adversarial,human_review,human_review,14/14,"Planted error: supplier GSTIN 14 characters (24ABCDE1234F1Z), extracted faithfully, caught by GSTIN format/checksum rule."
+TC19,adversarial,human_review,reject,12/14,"Place of supply not printed; Patram hallucinated 'Mumbai, Maharashtra' code 27 despite never-guess hint. Caught (not auto-approved) but rejected for the wrong reason; decision not exact."
+TC20,adversarial,reject,reject,gate-only,"Cash receipt, not a GST invoice: classify gate rejected before extraction (is_expected=false). No extraction fields scored."

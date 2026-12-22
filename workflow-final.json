@@ -1,0 +1,327 @@
+{
+  "id": "pn8cduv",
+  "name": "Every Rupee Recomputed v2",
+  "blocks": [
+    {
+      "id": "d2",
+      "title": "GST tax invoice",
+      "after": [],
+      "type": "document",
+      "expected": "GST tax invoice",
+      "verify": true,
+      "onMismatch": "stop",
+      "sample": null,
+      "fileName": "TC08.png"
+    },
+    {
+      "id": "e2",
+      "title": "Invoice fields",
+      "after": [
+        "d2"
+      ],
+      "type": "extract",
+      "doc": "d2",
+      "pages": {
+        "mode": "all",
+        "list": ""
+      },
+      "fields": [
+        {
+          "key": "document_type",
+          "kind": "str",
+          "hint": "document type exactly as printed, e.g. Tax Invoice; blank if not visible; never guess"
+        },
+        {
+          "key": "supplier_name",
+          "kind": "str",
+          "hint": "supplier/seller name exactly as printed; blank if not visible; never guess"
+        },
+        {
+          "key": "supplier_gstin",
+          "kind": "code",
+          "hint": "supplier GSTIN exactly as printed, no spaces; blank if not visible; never guess or correct it"
+        },
+        {
+          "key": "buyer_name",
+          "kind": "str",
+          "hint": "buyer/billed-to name exactly as printed; blank if not visible; never guess"
+        },
+        {
+          "key": "buyer_gstin",
+          "kind": "code",
+          "hint": "buyer GSTIN exactly as printed, no spaces; blank if not visible; never guess or correct it"
+        },
+        {
+          "key": "invoice_no",
+          "kind": "str",
+          "hint": "invoice number exactly as printed, with its slashes; blank if not visible"
+        },
+        {
+          "key": "invoice_date",
+          "kind": "date",
+          "hint": "invoice date exactly as printed; blank if not visible"
+        },
+        {
+          "key": "place_of_supply",
+          "kind": "str",
+          "hint": "place of supply state name and code exactly as printed; blank if not visible; never guess"
+        },
+        {
+          "key": "place_of_supply_code",
+          "kind": "code",
+          "hint": "two-digit state code in the place of supply exactly as printed, e.g. 27; blank if not printed"
+        },
+        {
+          "key": "taxable_total",
+          "kind": "money",
+          "hint": "total taxable value exactly as printed, even if arithmetic looks wrong; never compute, correct or guess"
+        },
+        {
+          "key": "tax_type",
+          "kind": "str",
+          "hint": "write CGST_SGST if CGST and SGST are printed, IGST if IGST is printed; blank if neither"
+        },
+        {
+          "key": "cgst_rate",
+          "kind": "num",
+          "hint": "printed CGST rate percent, e.g. 9 for CGST @ 9%; 0 if no CGST head is printed; never compute"
+        },
+        {
+          "key": "cgst",
+          "kind": "money",
+          "hint": "total CGST exactly as printed; 0 if no CGST printed; never compute, correct or guess"
+        },
+        {
+          "key": "sgst",
+          "kind": "money",
+          "hint": "total SGST exactly as printed; 0 if no SGST printed; never compute, correct or guess"
+        },
+        {
+          "key": "igst",
+          "kind": "money",
+          "hint": "total IGST exactly as printed; 0 if no IGST printed; never compute, correct or guess"
+        },
+        {
+          "key": "round_off",
+          "kind": "money",
+          "hint": "round-off exactly as printed, with its sign; 0 if not printed; never compute it"
+        },
+        {
+          "key": "grand_total",
+          "kind": "money",
+          "hint": "grand total exactly as printed, even if the arithmetic looks wrong; never recompute, correct or guess it"
+        },
+        {
+          "key": "grand_total_in_words",
+          "kind": "str",
+          "hint": "grand total in words exactly as printed; blank if not visible; never convert or guess"
+        },
+        {
+          "key": "sgst_rate",
+          "kind": "num",
+          "hint": "printed SGST rate percent, e.g. 9 for SGST @ 9%; 0 if no SGST head is printed; never compute"
+        },
+        {
+          "key": "igst_rate",
+          "kind": "num",
+          "hint": "printed IGST rate percent, e.g. 18 for IGST @ 18%; 0 if no IGST head is printed; never compute"
+        }
+      ],
+      "tables": [
+        {
+          "key": "line_items",
+          "columns": [
+            {
+              "key": "description",
+              "kind": "str",
+              "hint": "item description exactly as printed"
+            },
+            {
+              "key": "hsn_sac",
+              "kind": "code",
+              "hint": "HSN/SAC code exactly as printed; blank if not visible"
+            },
+            {
+              "key": "qty",
+              "kind": "num",
+              "hint": "quantity exactly as printed; never compute or guess"
+            },
+            {
+              "key": "rate",
+              "kind": "money",
+              "hint": "rate per unit exactly as printed; never compute or guess"
+            },
+            {
+              "key": "discount",
+              "kind": "money",
+              "hint": "line discount exactly as printed; write 0 if no discount column or value is printed; never leave blank"
+            },
+            {
+              "key": "taxable_value",
+              "kind": "money",
+              "hint": "line taxable value/amount exactly as printed, even if qty x rate looks different; never recompute or correct it"
+            }
+          ],
+          "hint": "the numbered invoice line items, one row each, exactly as printed; never compute, correct or guess; not the HSN-wise tax summary"
+        }
+      ],
+      "when": null
+    },
+    {
+      "id": "c1",
+      "title": "Every rupee recomputed",
+      "after": [
+        "e2"
+      ],
+      "type": "check",
+      "rules": [
+        {
+          "id": "bg14eal",
+          "field": "e2.supplier_gstin",
+          "op": "valid",
+          "value": "gstin",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        },
+        {
+          "id": "80tkhk9",
+          "field": "e2.invoice_no",
+          "op": "present",
+          "value": "gstin",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        },
+        {
+          "id": "r461u5o",
+          "field": "",
+          "op": "at_most",
+          "value": "1",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "max(abs(e2.line_items[*].qty * e2.line_items[*].rate - if(e2.line_items[*].discount == \"\", 0, e2.line_items[*].discount) - e2.line_items[*].taxable_value))",
+          "key": "v1_line_amounts_qty_x_rate_discount_taxa",
+          "label": "V1 line amounts: qty x rate - discount = taxable value (Rs error)"
+        },
+        {
+          "id": "brgai4o",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "calc": "if(mid(e2.supplier_gstin, 1, 2) == e2.place_of_supply_code, sum(e2.igst) == 0 && sum(e2.cgst, e2.sgst) > 0, sum(e2.igst) > 0 && sum(e2.cgst, e2.sgst) == 0)",
+          "key": "v3_tax_type_matches_place_of_supply",
+          "label": "V3 tax type matches place of supply"
+        },
+        {
+          "id": "a7gajlg",
+          "field": "",
+          "op": "at_most",
+          "value": "1",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "abs(e2.taxable_total * sum(e2.cgst_rate, e2.sgst_rate, e2.igst_rate) / 100 - sum(e2.cgst, e2.sgst, e2.igst))",
+          "key": "v2_tax_amount_taxable_x_rate_cgst_sgst_i",
+          "label": "V2 tax amount: taxable x rate% = CGST+SGST+IGST (Rs error)"
+        },
+        {
+          "id": "m16p7i7",
+          "field": "",
+          "op": "at_least",
+          "value": "0.01",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "e2.grand_total",
+          "key": "v8_grand_total_above_zero",
+          "label": "V8 grand total above zero"
+        },
+        {
+          "id": "caixm36",
+          "field": "",
+          "op": "at_most",
+          "value": "1",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "calc": "abs(e2.taxable_total + sum(e2.cgst, e2.sgst, e2.igst, e2.round_off) - e2.grand_total)",
+          "key": "v4_grand_total_taxable_tax_round_off_tot",
+          "label": "V4 grand total: taxable + tax + round-off = total (Rs error)"
+        },
+        {
+          "id": "jrx8mdt",
+          "field": "e2.invoice_date",
+          "op": "present",
+          "value": "",
+          "value2": "1",
+          "other": "e2.taxable_total",
+          "severity": "flag"
+        },
+        {
+          "id": "jk407y1",
+          "field": "",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "e2.supplier_gstin",
+          "key": "v7_required_supplier_gstin_was_read",
+          "label": "V7 required: supplier GSTIN was read"
+        },
+        {
+          "id": "0jpa3ah",
+          "field": "",
+          "op": "present",
+          "value": "1",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "e2.place_of_supply",
+          "key": "v7_required_place_of_supply_was_read",
+          "label": "V7 required: place of supply was read"
+        },
+        {
+          "id": "23bugaf",
+          "field": "",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "calc": "if(not(if(mid(e2.supplier_gstin, 1, 2) == e2.place_of_supply_code, sum(e2.igst) == 0 && sum(e2.cgst, e2.sgst) > 0, sum(e2.igst) > 0 && sum(e2.cgst, e2.sgst) == 0)) || abs(e2.taxable_total + sum(e2.cgst, e2.sgst, e2.igst, e2.round_off) - e2.grand_total) > 1, \"reject\", if(max(abs(e2.line_items[*].qty * e2.line_items[*].rate - if(e2.line_items[*].discount == \"\", 0, e2.line_items[*].discount) - e2.line_items[*].taxable_value)) > 1 || abs(e2.taxable_total * sum(e2.cgst_rate, e2.sgst_rate, e2.igst_rate) / 100 - sum(e2.cgst, e2.sgst, e2.igst)) > 1, \"human_review\", \"auto_approve\"))",
+          "key": "route",
+          "label": "Route"
+        }
+      ],
+      "when": null
+    },
+    {
+      "id": "r2",
+      "title": "Human review",
+      "after": [
+        "c1"
+      ],
+      "type": "review",
+      "instruction": "A soft check failed. Look at the failed checks and their reasons, correct any misread value, then approve, send it back, or reject.",
+      "editable": true,
+      "when": {
+        "block": "c1",
+        "field": "route",
+        "op": "equals",
+        "value": "human_review"
+      }
+    }
+  ],
+  "version": 2,
+  "real": [
+    "Check each supplier's GSTIN status on the GST portal",
+    "Match with GSTR-2B before claiming ITC",
+    "Post the batch in the ERP"
+  ]
+}

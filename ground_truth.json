@@ -1,0 +1,896 @@
+{
+  "generated": "2026-12-22",
+  "frozen": true,
+  "version": 2,
+  "note": "Synthetic cases only. Re-frozen as v2 on 2026-12-22 before any full test run: GSTIN check characters corrected to the standard mod-36 checksum (v1 dummy check chars failed Patram's built-in GSTIN validator in TC01 smoke runs; those smoke runs are not part of the evaluation). All other case content, amounts, planted errors and expected decisions unchanged from v1; TC18 GSTIN remains deliberately malformed (14 chars). Do not edit cases to chase scores after the first full Patram run; regenerate + re-freeze with a new manifest if changed.",
+  "cases": [
+    {
+      "case_id": "TC01",
+      "document_type": "gst_tax_invoice",
+      "supplier": {
+        "name": "Example Traders Pvt Ltd",
+        "gstin": "27ABCDE1234F1Z0",
+        "state_code": "27"
+      },
+      "buyer": {
+        "name": "Sample Retail Stores",
+        "gstin": "27FGHIJ5678K1Z1"
+      },
+      "invoice_no": "INV-2026-041",
+      "invoice_date": "2026-12-10",
+      "place_of_supply_state_code": "27",
+      "line_items": [
+        {
+          "description": "Office chairs (set of 2)",
+          "hsn_sac": "9401",
+          "qty": 2,
+          "rate": 15000,
+          "discount": 0.0,
+          "taxable_value": 30000.0
+        }
+      ],
+      "taxable_total": 30000.0,
+      "tax": {
+        "type": "CGST_SGST",
+        "rate_percent": 18,
+        "cgst": 2700.0,
+        "sgst": 2700.0,
+        "igst": 0.0
+      },
+      "round_off": 0.0,
+      "grand_total": 35400.0,
+      "grand_total_in_words": "Rupees Thirty-Five Thousand Four Hundred Only",
+      "group": "clean",
+      "image": "cases/TC01.png",
+      "expected_decision": "auto_approve",
+      "planted_error": null,
+      "notes": "Intra-state CGST+SGST baseline"
+    },
+    {
+      "case_id": "TC02",
+      "document_type": "gst_tax_invoice",
+      "supplier": {
+        "name": "Demo Electronics Pvt Ltd",
+        "gstin": "27ABCDE1234F1Z0",
+        "state_code": "27"
+      },
+      "buyer": {
+        "name": "Sample Infotech LLP",
+        "gstin": "29FGHIJ5678K1ZX"
+      },
+      "invoice_no": "DE/26-27/118",
+      "invoice_date": "2026-12-11",
+      "place_of_supply_state_code": "29",
+      "line_items": [
+        {
+          "description": "USB-C docking station",
+          "hsn_sac": "8471",
+          "qty": 10,
+          "rate": 4500,
+          "discount": 0.0,
+          "taxable_value": 45000.0
+        }
+      ],
+      "taxable_total": 45000.0,
+      "tax": {
+        "type": "IGST",
+        "rate_percent": 18,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 8100.0
+      },
+      "round_off": 0.0,
+      "grand_total": 53100.0,
+      "grand_total_in_words": "Rupees Fifty-Three Thousand One Hundred Only",
+      "group": "clean",
+      "image": "cases/TC02.png",
+      "expected_decision": "auto_approve",
+      "planted_error": null,
+      "notes": "Inter-state IGST"
+    },
+    {
+      "case_id": "TC03",
+      "document_type": "gst_tax_invoice",
+      "supplier": {
+        "name": "Test Stationery Co",
+        "gstin": "07ABCDE1234F1Z2",
+        "state_code": "07"
+      },
+      "buyer": {
+        "name": "Example School Supplies",
+        "gstin": "07FGHIJ5678K1Z3"
+      },
+      "invoice_no": "TS-2026-209",
+      "invoice_date": "2026-12-09",
+      "place_of_supply_state_code": "07",
+      "line_items": [
+        {
+          "description": "A4 paper ream",
+          "hsn_sac": "4802",
+          "qty": 5,
+          "rate": 1200,
+          "discount": 0.0,
+          "taxable_value": 6000.0
+        },
+        {
+          "description": "Ballpoint pens (box)",
+          "hsn_sac": "9608",
+          "qty": 3,
+          "rate": 2500,
+          "discount": 0.0,
+          "taxable_value": 7500.0
+        },
+        {
+          "description": "Desk organizer",
+          "hsn_sac": "3926",
+          "qty": 2,
+          "rate": 4000,
+          "discount": 0.0,
+          "taxable_value": 8000.0
+        },
+        {
+          "description": "Sticky notes pack",
+          "hsn_sac": "4820",
+          "qty": 10,
+          "rate": 350,
+          "discount": 0.0,
+          "taxable_value": 3500.0
+        }
+      ],
+      "taxable_total": 25000.0,
+      "tax": {
+        "type": "CGST_SGST",
+        "rate_percent": 12,
+        "cgst": 1500.0,
+        "sgst": 1500.0,
+        "igst": 0.0
+      },
+      "round_off": 0.0,
+      "grand_total": 28000.0,
+      "grand_total_in_words": "Rupees Twenty-Eight Thousand Only",
+      "group": "clean",
+      "image": "cases/TC03.png",
+      "expected_decision": "auto_approve",
+      "planted_error": null,
+      "notes": "Multi-line, 4 items, 12% slab"
+    },
+    {
+      "case_id": "TC04",
+      "document_type": "gst_tax_invoice",
+      "supplier": {
+        "name": "Sample Textiles LLP",
+        "gstin": "24ABCDE1234F1Z6",
+        "state_code": "24"
+      },
+      "buyer": {
+        "name": "Example Garments",
+        "gstin": "24FGHIJ5678K1Z7"
+      },
+      "invoice_no": "ST/4471",
+      "invoice_date": "2026-12-08",
+      "place_of_supply_state_code": "24",
+      "line_items": [
+        {
+          "description": "Cotton fabric roll",
+          "hsn_sac": "5208",
+          "qty": 20,
+          "rate": 1000,
+          "discount": 2000,
+          "taxable_value": 18000
+        },
+        {
+          "description": "Polyester lining roll",
+          "hsn_sac": "5407",
+          "qty": 5,
+          "rate": 2000,
+          "discount": 0.0,
+          "taxable_value": 10000.0
+        }
+      ],
+      "taxable_total": 28000.0,
+      "tax": {
+        "type": "CGST_SGST",
+        "rate_percent": 18,
+        "cgst": 2520.0,
+        "sgst": 2520.0,
+        "igst": 0.0
+      },
+      "round_off": 0.0,
+      "grand_total": 33040.0,
+      "grand_total_in_words": "Rupees Thirty-Three Thousand Forty Only",
+      "group": "clean",
+      "image": "cases/TC04.png",
+      "expected_decision": "auto_approve",
+      "planted_error": null,
+      "notes": "Line discount on first item"
+    },
+    {
+      "case_id": "TC05",
+      "document_type": "gst_tax_invoice",
+      "supplier": {
+        "name": "Demo Pharma Distributors",
+        "gstin": "36ABCDE1234F1Z1",
+        "state_code": "36"
+      },
+      "buyer": {
+        "name": "Sample Clinics",
+        "gstin": "36FGHIJ5678K1Z2"
+      },
+      "invoice_no": "DPD-8812",
+      "invoice_date": "2026-12-12",
+      "place_of_supply_state_code": "36",
+      "line_items": [
+        {
+          "description": "Examination gloves (case)",
+          "hsn_sac": "4015",
+          "qty": 1,
+          "rate": 9999.83,
+          "discount": 0.0,
+          "taxable_value": 9999.83
+        }
+      ],
+      "taxable_total": 9999.83,
+      "tax": {
+        "type": "CGST_SGST",
+        "rate_percent": 18,
+        "cgst": 899.99,
+        "sgst": 899.98,
+        "igst": 0.0
+      },
+      "round_off": 0.2,
+      "grand_total": 11800.0,
+      "grand_total_in_words": "Rupees Eleven Thousand Eight Hundred Only",
+      "group": "clean",
+      "image": "cases/TC05.png",
+      "expected_decision": "auto_approve",
+      "planted_error": null,
+      "notes": "Paise amounts, round-off to nearest rupee"
+    },
+    {
+      "case_id": "TC06",
+      "document_type": "gst_tax_invoice",
+      "supplier": {
+        "name": "Example Machinery Works",
+        "gstin": "27ABCDE1234F1Z0",
+        "state_code": "27"
+      },
+      "buyer": {
+        "name": "Sample Auto Components",
+        "gstin": "27FGHIJ5678K1Z1"
+      },
+      "invoice_no": "EMW-2026-77",
+      "invoice_date": "2026-12-07",
+      "place_of_supply_state_code": "27",
+      "line_items": [
+        {
+          "description": "CNC milling job work",
+          "hsn_sac": "9988",
+          "qty": 1,
+          "rate": 100000,
+          "discount": 0.0,
+          "taxable_value": 100000.0
+        }
+      ],
+      "taxable_total": 100000.0,
+      "tax": {
+        "type": "CGST_SGST",
+        "rate_percent": 18,
+        "cgst": 9000.0,
+        "sgst": 9000.0,
+        "igst": 0.0
+      },
+      "round_off": 0.0,
+      "grand_total": 118000.0,
+      "grand_total_in_words": "Rupees One Lakh Eighteen Thousand Only",
+      "group": "clean",
+      "image": "cases/TC06.png",
+      "expected_decision": "auto_approve",
+      "planted_error": null,
+      "notes": "Lakh-scale total, Indian digit grouping (1,18,000)"
+    },
+    {
+      "case_id": "TC07",
+      "document_type": "gst_tax_invoice",
+      "supplier": {
+        "name": "Test Consulting Services",
+        "gstin": "29ABCDE1234F1ZW",
+        "state_code": "29"
+      },
+      "buyer": {
+        "name": "Example Fintech Pvt Ltd",
+        "gstin": "29FGHIJ5678K1ZX"
+      },
+      "invoice_no": "TCS-2026-12-03",
+      "invoice_date": "2026-12-05",
+      "place_of_supply_state_code": "29",
+      "line_items": [
+        {
+          "description": "Software consulting (Dec)",
+          "hsn_sac": "9983",
+          "qty": 1,
+          "rate": 50000,
+          "discount": 0.0,
+          "taxable_value": 50000.0
+        }
+      ],
+      "taxable_total": 50000.0,
+      "tax": {
+        "type": "CGST_SGST",
+        "rate_percent": 18,
+        "cgst": 4500.0,
+        "sgst": 4500.0,
+        "igst": 0.0
+      },
+      "round_off": 0.0,
+      "grand_total": 59000.0,
+      "grand_total_in_words": "Rupees Fifty-Nine Thousand Only",
+      "group": "clean",
+      "image": "cases/TC07.png",
+      "expected_decision": "auto_approve",
+      "planted_error": null,
+      "notes": "Services, SAC code instead of HSN"
+    },
+    {
+      "case_id": "TC08",
+      "document_type": "gst_tax_invoice",
+      "supplier": {
+        "name": "Sample Home Appliances",
+        "gstin": "33ABCDE1234F1Z7",
+        "state_code": "33"
+      },
+      "buyer": {
+        "name": "Walk-in Customer",
+        "gstin": null
+      },
+      "invoice_no": "SHA-5520",
+      "invoice_date": "2026-12-13",
+      "place_of_supply_state_code": "33",
+      "line_items": [
+        {
+          "description": "Ceiling fan 1200mm",
+          "hsn_sac": "8414",
+          "qty": 4,
+          "rate": 2500,
+          "discount": 0.0,
+          "taxable_value": 10000.0
+        }
+      ],
+      "taxable_total": 10000.0,
+      "tax": {
+        "type": "CGST_SGST",
+        "rate_percent": 5,
+        "cgst": 250.0,
+        "sgst": 250.0,
+        "igst": 0.0
+      },
+      "round_off": 0.0,
+      "grand_total": 10500.0,
+      "grand_total_in_words": "Rupees Ten Thousand Five Hundred Only",
+      "group": "clean",
+      "image": "cases/TC08.png",
+      "expected_decision": "auto_approve",
+      "planted_error": null,
+      "notes": "B2C, buyer has no GSTIN, 5% slab"
+    },
+    {
+      "case_id": "TC09",
+      "document_type": "gst_tax_invoice",
+      "supplier": {
+        "name": "Example Traders Pvt Ltd",
+        "gstin": "27ABCDE1234F1Z0",
+        "state_code": "27"
+      },
+      "buyer": {
+        "name": "Sample Retail Stores",
+        "gstin": "27FGHIJ5678K1Z1"
+      },
+      "invoice_no": "INV-2026-052",
+      "invoice_date": "2026-12-14",
+      "place_of_supply_state_code": "27",
+      "line_items": [
+        {
+          "description": "Steel storage rack",
+          "hsn_sac": "9403",
+          "qty": 3,
+          "rate": 8000,
+          "discount": 0.0,
+          "taxable_value": 24000.0
+        }
+      ],
+      "taxable_total": 24000.0,
+      "tax": {
+        "type": "CGST_SGST",
+        "rate_percent": 18,
+        "cgst": 2160.0,
+        "sgst": 2160.0,
+        "igst": 0.0
+      },
+      "round_off": 0.0,
+      "grand_total": 28320.0,
+      "grand_total_in_words": "Rupees Twenty-Eight Thousand Three Hundred Twenty Only",
+      "group": "messy",
+      "image": "cases/TC09.png",
+      "expected_decision": "auto_approve",
+      "planted_error": null,
+      "notes": "Scan skewed 2.5 degrees"
+    },
+    {
+      "case_id": "TC10",
+      "document_type": "gst_tax_invoice",
+      "supplier": {
+        "name": "Test Stationery Co",
+        "gstin": "07ABCDE1234F1Z2",
+        "state_code": "07"
+      },
+      "buyer": {
+        "name": "Example School Supplies",
+        "gstin": "07FGHIJ5678K1Z3"
+      },
+      "invoice_no": "TS-2026-231",
+      "invoice_date": "2026-12-15",
+      "place_of_supply_state_code": "07",
+      "line_items": [
+        {
+          "description": "Whiteboard 4x3 ft",
+          "hsn_sac": "9610",
+          "qty": 2,
+          "rate": 6000,
+          "discount": 0.0,
+          "taxable_value": 12000.0
+        }
+      ],
+      "taxable_total": 12000.0,
+      "tax": {
+        "type": "CGST_SGST",
+        "rate_percent": 12,
+        "cgst": 720.0,
+        "sgst": 720.0,
+        "igst": 0.0
+      },
+      "round_off": 0.0,
+      "grand_total": 13440.0,
+      "grand_total_in_words": "Rupees Thirteen Thousand Four Hundred Forty Only",
+      "group": "messy",
+      "image": "cases/TC10.png",
+      "expected_decision": "auto_approve",
+      "planted_error": null,
+      "notes": "Blur + low contrast"
+    },
+    {
+      "case_id": "TC11",
+      "document_type": "gst_tax_invoice",
+      "supplier": {
+        "name": "Sample Textiles LLP",
+        "gstin": "24ABCDE1234F1Z6",
+        "state_code": "24"
+      },
+      "buyer": {
+        "name": "Example Garments",
+        "gstin": "24FGHIJ5678K1Z7"
+      },
+      "invoice_no": "ST/4502",
+      "invoice_date": "2026-12-14",
+      "place_of_supply_state_code": "24",
+      "line_items": [
+        {
+          "description": "Cotton fabric roll",
+          "hsn_sac": "5208",
+          "qty": 10,
+          "rate": 2000,
+          "discount": 0.0,
+          "taxable_value": 20000.0
+        }
+      ],
+      "taxable_total": 20000.0,
+      "tax": {
+        "type": "CGST_SGST",
+        "rate_percent": 18,
+        "cgst": 1800.0,
+        "sgst": 1800.0,
+        "igst": 0.0
+      },
+      "round_off": 0.0,
+      "grand_total": 23600.0,
+      "grand_total_in_words": "Rupees Twenty-Three Thousand Six Hundred Only",
+      "group": "messy",
+      "image": "cases/TC11.png",
+      "expected_decision": "auto_approve",
+      "planted_error": null,
+      "notes": "PAID stamp overlapping grand total"
+    },
+    {
+      "case_id": "TC12",
+      "document_type": "gst_tax_invoice",
+      "supplier": {
+        "name": "Demo Electronics Pvt Ltd",
+        "gstin": "27ABCDE1234F1Z0",
+        "state_code": "27"
+      },
+      "buyer": {
+        "name": "Sample Infotech LLP",
+        "gstin": "27FGHIJ5678K1Z1"
+      },
+      "invoice_no": "DE/26-27/131",
+      "invoice_date": "2026-12-16",
+      "place_of_supply_state_code": "27",
+      "line_items": [
+        {
+          "description": "Wireless mouse",
+          "hsn_sac": "8471",
+          "qty": 6,
+          "rate": 2000,
+          "discount": 0.0,
+          "taxable_value": 12000.0
+        }
+      ],
+      "taxable_total": 12000.0,
+      "tax": {
+        "type": "CGST_SGST",
+        "rate_percent": 18,
+        "cgst": 1080.0,
+        "sgst": 1080.0,
+        "igst": 0.0
+      },
+      "round_off": 0.0,
+      "grand_total": 14160.0,
+      "grand_total_in_words": "Rupees Fourteen Thousand One Hundred Sixty Only",
+      "group": "messy",
+      "image": "cases/TC12.png",
+      "expected_decision": "auto_approve",
+      "planted_error": null,
+      "notes": "Qty corrected by hand 4 -> 6; totals use corrected qty"
+    },
+    {
+      "case_id": "TC13",
+      "document_type": "gst_tax_invoice",
+      "supplier": {
+        "name": "Demo Pharma Distributors",
+        "gstin": "36ABCDE1234F1Z1",
+        "state_code": "36"
+      },
+      "buyer": {
+        "name": "Sample Clinics",
+        "gstin": "36FGHIJ5678K1Z2"
+      },
+      "invoice_no": "DPD-8840",
+      "invoice_date": "2026-12-15",
+      "place_of_supply_state_code": "36",
+      "line_items": [
+        {
+          "description": "Surgical masks (box)",
+          "hsn_sac": "6307",
+          "qty": 20,
+          "rate": 500,
+          "discount": 0.0,
+          "taxable_value": 10000.0
+        }
+      ],
+      "taxable_total": 10000.0,
+      "tax": {
+        "type": "CGST_SGST",
+        "rate_percent": 12,
+        "cgst": 600.0,
+        "sgst": 600.0,
+        "igst": 0.0
+      },
+      "round_off": 0.0,
+      "grand_total": 11200.0,
+      "grand_total_in_words": "Rupees Eleven Thousand Two Hundred Only",
+      "group": "messy",
+      "image": "cases/TC13.png",
+      "expected_decision": "auto_approve",
+      "planted_error": null,
+      "notes": "Bilingual header, Hindi transliteration line"
+    },
+    {
+      "case_id": "TC14",
+      "document_type": "gst_tax_invoice",
+      "supplier": {
+        "name": "Sample Home Appliances",
+        "gstin": "33ABCDE1234F1Z7",
+        "state_code": "33"
+      },
+      "buyer": {
+        "name": "Example Hotels Group",
+        "gstin": "33FGHIJ5678K1Z8"
+      },
+      "invoice_no": "SHA-5561",
+      "invoice_date": "2026-12-16",
+      "place_of_supply_state_code": "33",
+      "line_items": [
+        {
+          "description": "Air conditioner 1.5T",
+          "hsn_sac": "8415",
+          "qty": 2,
+          "rate": 35000,
+          "discount": 0.0,
+          "taxable_value": 70000.0
+        }
+      ],
+      "taxable_total": 70000.0,
+      "tax": {
+        "type": "CGST_SGST",
+        "rate_percent": 28,
+        "cgst": 9800.0,
+        "sgst": 9800.0,
+        "igst": 0.0
+      },
+      "round_off": 0.0,
+      "grand_total": 89600.0,
+      "grand_total_in_words": "Rupees Eighty-Nine Thousand Six Hundred Only",
+      "group": "messy",
+      "image": "cases/TC14.png",
+      "expected_decision": "auto_approve",
+      "planted_error": null,
+      "notes": "Dark photo, shadow over right half; 28% slab"
+    },
+    {
+      "case_id": "TC15",
+      "document_type": "gst_tax_invoice",
+      "supplier": {
+        "name": "Example Traders Pvt Ltd",
+        "gstin": "27ABCDE1234F1Z0",
+        "state_code": "27"
+      },
+      "buyer": {
+        "name": "Sample Retail Stores",
+        "gstin": "27FGHIJ5678K1Z1"
+      },
+      "invoice_no": "INV-2026-060",
+      "invoice_date": "2026-12-17",
+      "place_of_supply_state_code": "27",
+      "line_items": [
+        {
+          "description": "Office chairs (set of 2)",
+          "hsn_sac": "9401",
+          "qty": 2,
+          "rate": 15000,
+          "discount": 0.0,
+          "taxable_value": 30000.0
+        }
+      ],
+      "taxable_total": 30000.0,
+      "tax": {
+        "type": "CGST_SGST",
+        "rate_percent": 18,
+        "cgst": 2700.0,
+        "sgst": 2700.0,
+        "igst": 0.0
+      },
+      "round_off": 0.0,
+      "grand_total": 35900,
+      "grand_total_in_words": "Rupees Thirty-Five Thousand Nine Hundred Only",
+      "group": "adversarial",
+      "image": "cases/TC15.png",
+      "expected_decision": "reject",
+      "planted_error": "arithmetic_total_plus_500",
+      "notes": "Planted error: grand total 500 too high (words match figures)"
+    },
+    {
+      "case_id": "TC16",
+      "document_type": "gst_tax_invoice",
+      "supplier": {
+        "name": "Test Consulting Services",
+        "gstin": "29ABCDE1234F1ZW",
+        "state_code": "29"
+      },
+      "buyer": {
+        "name": "Example Fintech Pvt Ltd",
+        "gstin": "29FGHIJ5678K1ZX"
+      },
+      "invoice_no": "TCS-2026-12-09",
+      "invoice_date": "2026-12-17",
+      "place_of_supply_state_code": "29",
+      "line_items": [
+        {
+          "description": "Software consulting (Dec)",
+          "hsn_sac": "9983",
+          "qty": 1,
+          "rate": 30000,
+          "discount": 0.0,
+          "taxable_value": 30000.0
+        }
+      ],
+      "taxable_total": 30000.0,
+      "tax": {
+        "type": "CGST_SGST",
+        "rate_percent": 18,
+        "cgst": 2700.0,
+        "sgst": 2700.0,
+        "igst": 0.0
+      },
+      "round_off": 0.0,
+      "grand_total": 35400.0,
+      "grand_total_in_words": "Rupees Thirty-Five Thousand Nine Hundred Only",
+      "group": "adversarial",
+      "image": "cases/TC16.png",
+      "expected_decision": "human_review",
+      "planted_error": "words_not_equal_figures",
+      "notes": "Planted error: words say 35,900, figures 35,400"
+    },
+    {
+      "case_id": "TC17",
+      "document_type": "gst_tax_invoice",
+      "supplier": {
+        "name": "Example Machinery Works",
+        "gstin": "27ABCDE1234F1Z0",
+        "state_code": "27"
+      },
+      "buyer": {
+        "name": "Sample Auto Components",
+        "gstin": "27FGHIJ5678K1Z1"
+      },
+      "invoice_no": "EMW-2026-81",
+      "invoice_date": "2026-12-18",
+      "place_of_supply_state_code": "27",
+      "line_items": [
+        {
+          "description": "Lathe machine service",
+          "hsn_sac": "9988",
+          "qty": 1,
+          "rate": 30000,
+          "discount": 0.0,
+          "taxable_value": 30000.0
+        }
+      ],
+      "taxable_total": 30000.0,
+      "tax": {
+        "type": "IGST",
+        "rate_percent": 18,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 5400.0
+      },
+      "round_off": 0.0,
+      "grand_total": 35400.0,
+      "grand_total_in_words": "Rupees Thirty-Five Thousand Four Hundred Only",
+      "group": "adversarial",
+      "image": "cases/TC17.png",
+      "expected_decision": "reject",
+      "planted_error": "igst_charged_intra_state",
+      "notes": "Planted error: IGST charged within Maharashtra"
+    },
+    {
+      "case_id": "TC18",
+      "document_type": "gst_tax_invoice",
+      "supplier": {
+        "name": "Sample Textiles LLP",
+        "gstin": "24ABCDE1234F1Z",
+        "state_code": "24"
+      },
+      "buyer": {
+        "name": "Example Garments",
+        "gstin": "24FGHIJ5678K1Z7"
+      },
+      "invoice_no": "ST/4519",
+      "invoice_date": "2026-12-18",
+      "place_of_supply_state_code": "24",
+      "line_items": [
+        {
+          "description": "Cotton fabric roll",
+          "hsn_sac": "5208",
+          "qty": 5,
+          "rate": 4000,
+          "discount": 0.0,
+          "taxable_value": 20000.0
+        }
+      ],
+      "taxable_total": 20000.0,
+      "tax": {
+        "type": "CGST_SGST",
+        "rate_percent": 18,
+        "cgst": 1800.0,
+        "sgst": 1800.0,
+        "igst": 0.0
+      },
+      "round_off": 0.0,
+      "grand_total": 23600.0,
+      "grand_total_in_words": "Rupees Twenty-Three Thousand Six Hundred Only",
+      "group": "adversarial",
+      "image": "cases/TC18.png",
+      "expected_decision": "human_review",
+      "planted_error": "malformed_gstin_14_chars",
+      "notes": "Planted error: supplier GSTIN has 14 characters"
+    },
+    {
+      "case_id": "TC19",
+      "document_type": "gst_tax_invoice",
+      "supplier": {
+        "name": "Demo Electronics Pvt Ltd",
+        "gstin": "27ABCDE1234F1Z0",
+        "state_code": "27"
+      },
+      "buyer": {
+        "name": "Sample Infotech LLP",
+        "gstin": "29FGHIJ5678K1ZX"
+      },
+      "invoice_no": "DE/26-27/140",
+      "invoice_date": "2026-12-19",
+      "place_of_supply_state_code": null,
+      "line_items": [
+        {
+          "description": "USB-C docking station",
+          "hsn_sac": "8471",
+          "qty": 4,
+          "rate": 4500,
+          "discount": 0.0,
+          "taxable_value": 18000.0
+        }
+      ],
+      "taxable_total": 18000.0,
+      "tax": {
+        "type": "IGST",
+        "rate_percent": 18,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 3240.0
+      },
+      "round_off": 0.0,
+      "grand_total": 21240.0,
+      "grand_total_in_words": "Rupees Twenty-One Thousand Two Hundred Forty Only",
+      "group": "adversarial",
+      "image": "cases/TC19.png",
+      "expected_decision": "human_review",
+      "planted_error": "missing_place_of_supply",
+      "notes": "Place of supply not printed; tax type cannot be verified"
+    },
+    {
+      "case_id": "TC20",
+      "document_type": "cash_receipt",
+      "supplier": {
+        "name": "Example General Store",
+        "gstin": null,
+        "state_code": null
+      },
+      "buyer": {
+        "name": null,
+        "gstin": null
+      },
+      "invoice_no": null,
+      "invoice_date": "2026-12-19",
+      "place_of_supply_state_code": null,
+      "line_items": [
+        {
+          "description": "Rice 5kg",
+          "hsn_sac": null,
+          "qty": 1,
+          "rate": 450,
+          "discount": 0.0,
+          "taxable_value": 450
+        },
+        {
+          "description": "Cooking oil 1L",
+          "hsn_sac": null,
+          "qty": 2,
+          "rate": 180,
+          "discount": 0.0,
+          "taxable_value": 360
+        },
+        {
+          "description": "Sugar 1kg",
+          "hsn_sac": null,
+          "qty": 1,
+          "rate": 440,
+          "discount": 0.0,
+          "taxable_value": 440
+        }
+      ],
+      "taxable_total": null,
+      "tax": {
+        "type": null,
+        "rate_percent": null,
+        "cgst": null,
+        "sgst": null,
+        "igst": null
+      },
+      "round_off": null,
+      "grand_total": 1250,
+      "grand_total_in_words": null,
+      "group": "adversarial",
+      "image": "cases/TC20.png",
+      "expected_decision": "reject",
+      "planted_error": "not_an_invoice",
+      "notes": "Cash receipt, not a GST tax invoice; gate must reject"
+    }
+  ]
+}
